@@ -1,0 +1,50 @@
+<div class="booking-box">
+ <link rel="stylesheet" href="style.css">
+
+    <h1>BOOK YOUR SESSION</h1>
+    <p>Choose your preferred date and time.</p>
+
+    <div class="booking-details">
+
+        <p>Booking Type:
+            <strong id="bookingType"></strong>
+        </p>
+
+        <p>Selected:
+            <strong id="bookingName"></strong>
+        </p>
+
+    </div>
+
+    <form id="bookingForm">
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Select Date</label>
+        <input type="date" id="bookingDate" required>
+
+        <label>Select Time</label>
+        <select id="bookingTime" required>
+            <option value="">Choose a time</option>
+            <option>09:00 AM</option>
+            <option>10:00 AM</option>
+            <option>12:00 PM</option>
+            <option>02:00 PM</option>
+            <option>04:00 PM</option>
+            <option>06:00 PM</option>
+            <option>08:00 PM</option>
+        </select>
+
+        <button type="submit">CONFIRM BOOKING</button>
+
+    </form>
+
+    <a href="index.html" class="back-link">
+        ← BACK TO HOME
+    </a>
+
+</div>

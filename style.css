@@ -1,0 +1,744 @@
+/* ========================================= */
+
+:root {
+    --cream: #F5EBDD;
+    --dark-brown: #60452F;
+    --brown: #96734F;
+    --beige: #B99A76;
+}
+/* ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--dark-brown);
+    color: var(--cream);
+    line-height: 1.7;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+button,
+input {
+    font-family: inherit;
+}
+/* ========================================= */
+.main-nav {
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background-color: var(--brown);
+    border-bottom: 1px solid var(--beige);
+}
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--cream);
+}
+.logo span {
+
+    color: var(--beige);
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.nav-links a {
+    font-size: 13px;
+    color: var(--cream);
+    transition: 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--beige);
+}
+.nav-links .nav-account {
+    border: 1px solid var(--beige);
+    padding: 10px 16px;
+}
+/* ========================================= */
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background-image:
+        linear-gradient(
+            rgba(96, 69, 47, 0.72),
+            rgba(96, 69, 47, 0.72)
+        ),
+        url("images/gym.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.hero-content {
+    max-width: 650px;
+}
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    margin: 18px 0;
+    color: var(--cream);
+}
+
+.hero-description {
+    color: var(--cream);
+    max-width: 490px;
+    margin-bottom: 28px;
+}
+/* ========================================= */
+.page-header {
+    min-height: auto;
+    padding: 30px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-image:
+        linear-gradient(
+            rgba(96, 69, 47, 0.78),
+            rgba(96, 69, 47, 0.78)
+        ),
+        url("images/gym-interior.jpg");
+    background-size: cover;
+    background-position: center;
+}
+.page-header h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+.page-header p:last-child {
+    color: var(--cream);
+}
+/* ========================================= */
+.section {
+    padding: 10px 8%;
+}
+.intro-section {
+    text-align: center;
+    background-color: var(--brown);
+}
+.intro-section h2 {
+    margin: 15px 0;
+}
+.section-description {
+    max-width: 650px;
+    margin: 15px auto 25px;
+    color: var(--cream);
+}
+.eyebrow {
+    color: var(--beige);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.2;
+}
+h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+/* ========================================= */
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    border: 1px solid var(--beige);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+.btn:hover {
+    background-color: var(--cream);
+    border-color: var(--cream);
+    color: var(--dark-brown);
+}
+.btn-outline {
+    background-color: transparent;
+    color: var(--cream);
+    border-color: var(--cream);
+}
+.btn-outline:hover {
+    background-color: var(--cream);
+    color: var(--dark-brown);
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* ========================================= */
+.card-grid {
+    display: grid;
+    gap: 24px;
+}
+.card-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+.card-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+.info-card {
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    padding: 30px;
+    border: 1px solid var(--cream);
+    transition: 0.3s;
+}
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cream);
+}
+.info-card p {
+    color: var(--dark-brown);
+}
+.card-number {
+    color: var(--brown);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+.info-card .eyebrow {
+    color: var(--dark-brown);
+}
+/* ========================================= */
+.text-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--dark-brown);
+    font-size: 13px;
+    font-weight: bold;
+}
+.text-link:hover {
+    color: var(--brown);
+}
+/* ========================================= */
+.membership-card {
+    position: relative;
+}
+.membership-card.featured {
+    background-color: var(--cream);
+    border: 2px solid var(--brown);
+}
+.tag {
+    display: inline-block;
+    background-color: var(--brown);
+    color: var(--cream);
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+.price {
+    font-size: 32px;
+    color: var(--dark-brown);
+    font-weight: bold;
+    margin: 15px 0;
+}
+.price small {
+    font-size: 12px;
+    color: var(--brown);
+    font-weight: normal;
+}
+.feature-list {
+    list-style: none;
+    margin: 25px 0;
+}
+.feature-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--brown);
+    color: var(--dark-brown);
+    font-size: 13px;
+}
+.feature-list li::before {
+    content: "✓ ";
+    color: var(--brown);
+    margin-right: 8px;
+}
+.membership-card .btn {
+    width: 100%;
+}
+
+/* ========================================= */
+.trainer-card {
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    border: 1px solid var(--cream);
+    overflow: hidden;
+    transition: 0.3s;
+}
+.trainer-card:hover {
+    transform: translateY(-5px);
+}
+.trainer-image {
+    height: 320px;
+    overflow: hidden;
+}
+.trainer-image img {
+    height: 100%;
+    transition: 0.4s;
+}
+.trainer-card:hover img {
+    transform: scale(1.05);
+}
+.trainer-info {
+    padding: 24px;
+}
+.trainer-info p:not(.eyebrow) {
+    color: var(--dark-brown);
+    font-size: 13px;
+}
+.trainer-info .eyebrow {
+    color: var(--brown);
+}
+/* ========================================= */
+.class-card {
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    border: 1px solid var(--cream);
+    overflow: hidden;
+}
+.class-image {
+    height: 300px;
+    overflow: hidden;
+}
+.class-image img {
+    height: 100%;
+    transition: 0.4s;
+}
+.class-card:hover img {
+    transform: scale(1.04);
+}
+.class-info {
+    padding: 27px;
+}
+.class-info p:not(.eyebrow) {
+    color: var(--dark-brown);
+    font-size: 14px;
+}
+.class-info .eyebrow {
+    color: var(--brown);
+}
+.class-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    color: var(--brown);
+    font-size: 12px;
+}
+/* ========================================= */
+.split-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+.split-image {
+    height: 400px;
+    overflow: hidden;
+}
+.split-image img {
+    height: 100%;
+}
+.split-content h2 {
+    margin: 15px 0;
+}
+.split-content p:not(.eyebrow) {
+    color: var(--cream);
+    margin-bottom: 25px;
+}
+/* ========================================= */
+.account-section {
+    background-color: var(--dark-brown);
+}
+.account-grid {
+    align-items: start;
+}
+.form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.form-card h3 {
+    margin: 0;
+    color: var(--dark-brown);
+}
+.form-description {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+.form-card label {
+    color: var(--dark-brown);
+    font-size: 13px;
+    margin-top: 8px;
+}
+.form-card input {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--cream);
+    border: 1px solid var(--brown);
+    color: var(--dark-brown);
+    outline: none;
+    font-size: 13px;
+}
+.form-card input:focus {
+    border: 2px solid var(--dark-brown);
+}
+.form-card input::placeholder {
+    color: var(--brown);
+}
+.form-card button {
+    width: 100%;
+    margin-top: 15px;
+}
+/* ========================================= */
+.footer {
+    padding: 45px 8%;
+    background-color: var(--brown);
+    border-top: 1px solid var(--beige);
+    text-align: center;
+}
+.footer .logo {
+    color: var(--cream);
+}
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+.social-links a {
+    color: var(--cream);
+    font-size: 12px;
+    transition: 0.3s;
+}
+.social-links a:hover {
+    color: var(--beige);
+}
+.footer small {
+    color: var(--cream);
+    font-size: 11px;
+}
+/* ========================================= */
+@media (max-width: 900px) {
+    .main-nav {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .card-grid.three {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .split-section {
+        gap: 30px;
+    }
+}
+@media (max-width: 600px) {
+    .section {
+     padding: 55px 6%;
+    }
+    .main-nav {
+        gap: 15px;
+    }
+    .nav-links {
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 11px;
+    }
+    .nav-links .nav-account {
+        padding: 7px 10px;
+    }
+    .hero {
+        min-height: 520px;
+        padding: 55px 7%;
+    }
+    .page-header {
+        min-height: 280px;
+        padding: 50px 7%;
+    }
+    .card-grid.three,
+    .card-grid.two {
+        grid-template-columns: 1fr;
+    }
+    .split-section {
+        grid-template-columns: 1fr;
+    }
+    .split-image {
+        height: 280px;
+    }
+    .trainer-image {
+        height: 350px;
+    }
+    .class-image {
+        height: 250px;
+    }
+    .section-heading {
+        align-items: flex-start;
+    }
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ========================================= */
+.account-choice {
+min-height: 85vh;
+background: #171717;
+color: #FFFFFF;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 60px 8%;
+}
+.account-choice h1 {
+font-size: 42px;
+line-height: 1.2;
+margin: 15px 0;
+}
+.choice-container {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 25px;
+width: 100%;
+max-width: 850px;
+margin-top: 35px;
+}
+.choice-card {
+text-align: left;
+text-decoration: none;
+color: #FFFFFF;
+border: 1px solid #51463B;
+padding: 35px;
+border-radius: 8px;
+transition: 0.3s;
+background: #211D19;
+}
+.choice-card:hover {
+border-color: #A58B70;
+transform: translateY(-5px);
+background: #302820;
+}
+.choice-card span,
+.eyebrow {
+color: #A58B70;
+letter-spacing: 2px;
+font-size: 12px;
+}
+.choice-card h2 {
+margin: 25px 0 10px;
+}
+.choice-card p {
+color: #C8BFB5;
+line-height: 1.6;
+}
+.choice-card strong {
+display: block;
+color: #E8DFD2;
+margin-top: 25px;
+}
+/* ========================================= */
+.form-section {
+min-height: 85vh;
+background: #171717;
+color: #FFFFFF;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 50px 20px;
+position: relative;
+}
+.form-box {
+width: 100%;
+max-width: 430px;
+background: #211D19;
+padding: 35px;
+border: 1px solid #51463B;
+border-radius: 10px;
+}
+.form-box h1 {
+font-size: 32px;
+margin: 15px 0;
+color: #E8DFD2;
+}
+.form-box > p {
+color: #C8BFB5;
+}
+.form-box form {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-top: 25px;
+}
+.form-box label {
+font-size: 14px;
+color: #E8DFD2;
+}
+.form-box input {
+padding: 14px;
+background: #171717;
+border: 1px solid #51463B;
+color: #FFFFFF;
+border-radius: 5px;
+}
+.form-box input:focus {
+outline: none;
+border-color: #A58B70;
+}
+.form-box button {
+padding: 15px;
+background: #E8DFD2;
+color: #171717;
+border: none;
+font-weight: bold;
+cursor: pointer;
+margin-top: 10px;
+border-radius: 5px;
+transition: 0.3s;
+}
+.form-box button:hover {
+background: #A58B70;
+color: #FFFFFF;
+}
+.form-box a,
+.back-link {
+color: #A58B70;
+}
+.back-link {
+position: absolute;
+top: 30px;
+left: 8%;
+text-decoration: none;
+}
+/* ========================================= */
+@media (max-width: 600px) {
+.choice-container {
+    grid-template-columns: 1fr;
+}
+.account-choice h1 {
+    font-size: 30px;
+}
+.choice-card {
+    padding: 25px;
+}
+.form-box {
+    padding: 25px;
+}
+}
+/* ========================================= */
+.booking-section {
+    min-height: 85vh;
+    background: #171717;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+.booking-box {
+    width: 100%;
+    max-width: 500px;
+    background: #211D19;
+    border: 1px solid #51463B;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.booking-box h1 {
+    color: #E8DFD2;
+    font-size: 30px;
+    margin: 15px 0;
+}
+.booking-box > p {
+    color: #C8BFB5;
+}
+.booking-details {
+    background: #302820;
+    padding: 15px;
+    margin: 25px 0;
+    border-radius: 6px;
+}
+.booking-details p {
+    color: #C8BFB5;
+}
+.booking-details strong {
+    color: #E8DFD2;
+}
+.booking-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.booking-box label {
+    color: #E8DFD2;
+    font-size: 14px;
+}
+.booking-box input,
+.booking-box select {
+    padding: 14px;
+    background: #171717;
+    border: 1px solid #51463B;
+    color: white;
+    border-radius: 5px;
+}
+.booking-box button {
+    padding: 15px;
+    background: #E8DFD2;
+    color: #171717;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+.booking-box button:hover {
+    background: #A58B70;
+    color: white;
+}
+.booking-box .back-link {
+    display: inline-block;
+    position: static;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #A58B70;
+}
