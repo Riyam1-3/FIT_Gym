@@ -1,40 +1,51 @@
-/* ========================================= */
-
+/* Add by Riyam: Defines the website's main color variables. */
 :root {
     --cream: #F5EBDD;
     --dark-brown: #60452F;
     --brown: #96734F;
     --beige: #B99A76;
 }
-/* ========================================= */
+
+/* Add by Riyam: Resets default browser spacing and sets box sizing. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+/* Add by Riyam: Enables smooth scrolling between page sections. */
 html {
     scroll-behavior: smooth;
 }
+
+/* Add by Riyam: Defines the general font, background, text color, and line spacing. */
 body {
     font-family: Arial, sans-serif;
     background-color: var(--dark-brown);
     color: var(--cream);
     line-height: 1.7;
 }
+
+/* Add by Riyam: Removes link underlines and inherits text colors. */
 a {
     text-decoration: none;
     color: inherit;
 }
+
+/* Add by Riyam: Sets images to fill their containers. */
 img {
     width: 100%;
     display: block;
     object-fit: cover;
 }
+
+/* Add by Riyam: Applies the website font to buttons and input fields. */
 button,
 input {
     font-family: inherit;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the main navigation bar and its layout. */
 .main-nav {
     min-height: 85px;
     padding: 15px 7%;
@@ -45,35 +56,46 @@ input {
     background-color: var(--brown);
     border-bottom: 1px solid var(--beige);
 }
+
+/* Add by Riyam: Styles the gym logo. */
 .logo {
     font-size: 32px;
     font-weight: bold;
     letter-spacing: 3px;
     color: var(--cream);
 }
-.logo span {
 
+.logo span {
     color: var(--beige);
 }
+
+/* Add by Riyam: Arranges the navigation links horizontally. */
 .nav-links {
     display: flex;
     align-items: center;
     gap: 25px;
 }
+
+/* Add by Riyam: Styles the navigation links. */
 .nav-links a {
     font-size: 13px;
     color: var(--cream);
     transition: 0.3s;
 }
+
+/* Add by Riyam: Changes link colors when hovered or active. */
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--beige);
 }
+
+/* Add by Riyam: Highlights the account navigation link. */
 .nav-links .nav-account {
     border: 1px solid var(--beige);
     padding: 10px 16px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the main hero section and its background image. */
 .hero {
     min-height: 620px;
     display: flex;
@@ -88,9 +110,13 @@ input {
     background-size: cover;
     background-position: center;
 }
+
+/* Add by Riyam: Controls the width of the hero content. */
 .hero-content {
     max-width: 650px;
 }
+
+/* Add by Riyam: Styles the main hero heading. */
 .hero h1 {
     font-size: clamp(42px, 7vw, 76px);
     line-height: 1.1;
@@ -98,12 +124,14 @@ input {
     color: var(--cream);
 }
 
+/* Add by Riyam: Styles the hero description text. */
 .hero-description {
     color: var(--cream);
     max-width: 490px;
     margin-bottom: 28px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the header banner used on internal pages. */
 .page-header {
     min-height: auto;
     padding: 30px 9%;
@@ -119,51 +147,68 @@ input {
     background-size: cover;
     background-position: center;
 }
+
+/* Add by Riyam: Styles the internal page heading. */
 .page-header h1 {
     font-size: clamp(40px, 6vw, 65px);
     line-height: 1.1;
     margin: 15px 0;
 }
+
 .page-header p:last-child {
     color: var(--cream);
 }
-/* ========================================= */
+
+/* Add by Riyam: Defines the spacing of website sections. */
 .section {
     padding: 10px 8%;
 }
+
+/* Add by Riyam: Styles the introduction section. */
 .intro-section {
     text-align: center;
     background-color: var(--brown);
 }
+
 .intro-section h2 {
     margin: 15px 0;
 }
+
+/* Add by Riyam: Controls the width and appearance of section descriptions. */
 .section-description {
     max-width: 650px;
     margin: 15px auto 25px;
     color: var(--cream);
 }
+
+/* Add by Riyam: Styles small section labels. */
 .eyebrow {
     color: var(--beige);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 2.5px;
 }
+
+/* Add by Riyam: Defines heading sizes and spacing. */
 h2 {
     font-size: clamp(27px, 4vw, 38px);
     line-height: 1.2;
 }
+
 h3 {
     font-size: 23px;
     margin: 12px 0;
 }
+
+/* Add by Riyam: Arranges section headings and links. */
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 35px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the main website buttons. */
 .btn {
     display: inline-block;
     padding: 13px 23px;
@@ -176,37 +221,48 @@ h3 {
     text-align: center;
     transition: 0.3s;
 }
+
+/* Add by Riyam: Adds a hover effect to buttons. */
 .btn:hover {
     background-color: var(--cream);
     border-color: var(--cream);
     color: var(--dark-brown);
 }
+
+/* Add by Riyam: Creates transparent outline buttons. */
 .btn-outline {
     background-color: transparent;
     color: var(--cream);
     border-color: var(--cream);
 }
+
 .btn-outline:hover {
     background-color: var(--cream);
     color: var(--dark-brown);
 }
+
+/* Add by Riyam: Arranges hero action buttons with flexible spacing. */
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
 }
 
-/* ========================================= */
+/* Add by Riyam: Creates grid layouts for information cards. */
 .card-grid {
     display: grid;
     gap: 24px;
 }
+
 .card-grid.three {
     grid-template-columns: repeat(3, 1fr);
 }
+
 .card-grid.two {
     grid-template-columns: repeat(2, 1fr);
 }
+
+/* Add by Riyam: Styles general information cards. */
 .info-card {
     background-color: var(--beige);
     color: var(--dark-brown);
@@ -214,22 +270,29 @@ h3 {
     border: 1px solid var(--cream);
     transition: 0.3s;
 }
+
+/* Add by Riyam: Adds a hover effect to information cards. */
 .info-card:hover {
     transform: translateY(-5px);
     border-color: var(--cream);
 }
+
 .info-card p {
     color: var(--dark-brown);
 }
+
+/* Add by Riyam: Styles card numbers and labels. */
 .card-number {
     color: var(--brown);
     font-size: 13px;
     letter-spacing: 2px;
 }
+
 .info-card .eyebrow {
     color: var(--dark-brown);
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles text links and their hover effect. */
 .text-link {
     display: inline-block;
     margin-top: 18px;
@@ -237,17 +300,22 @@ h3 {
     font-size: 13px;
     font-weight: bold;
 }
+
 .text-link:hover {
     color: var(--brown);
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles membership cards and highlights the featured plan. */
 .membership-card {
     position: relative;
 }
+
 .membership-card.featured {
     background-color: var(--cream);
     border: 2px solid var(--brown);
 }
+
+/* Add by Riyam: Styles the popular membership label. */
 .tag {
     display: inline-block;
     background-color: var(--brown);
@@ -258,37 +326,47 @@ h3 {
     letter-spacing: 1px;
     margin-bottom: 12px;
 }
+
+/* Add by Riyam: Styles membership prices and their smaller text. */
 .price {
     font-size: 32px;
     color: var(--dark-brown);
     font-weight: bold;
     margin: 15px 0;
 }
+
 .price small {
     font-size: 12px;
     color: var(--brown);
     font-weight: normal;
 }
+
+/* Add by Riyam: Styles the membership features list. */
 .feature-list {
     list-style: none;
     margin: 25px 0;
 }
+
 .feature-list li {
     padding: 10px 0;
     border-bottom: 1px solid var(--brown);
     color: var(--dark-brown);
     font-size: 13px;
 }
+
+/* Add by Riyam: Adds a check mark before each membership feature. */
 .feature-list li::before {
     content: "✓ ";
     color: var(--brown);
     margin-right: 8px;
 }
+
+/* Add by Riyam: Makes the membership button fill the card width. */
 .membership-card .btn {
     width: 100%;
 }
 
-/* ========================================= */
+/* Add by Riyam: Styles trainer cards and their hover effects. */
 .trainer-card {
     background-color: var(--beige);
     color: var(--dark-brown);
@@ -296,58 +374,79 @@ h3 {
     overflow: hidden;
     transition: 0.3s;
 }
+
 .trainer-card:hover {
     transform: translateY(-5px);
 }
+
+/* Add by Riyam: Controls trainer image size and appearance. */
 .trainer-image {
     height: 320px;
     overflow: hidden;
 }
+
 .trainer-image img {
     height: 100%;
     transition: 0.4s;
 }
+
+/* Add by Riyam: Adds a zoom effect to trainer images. */
 .trainer-card:hover img {
     transform: scale(1.05);
 }
+
+/* Add by Riyam: Styles trainer information and descriptions. */
 .trainer-info {
     padding: 24px;
 }
+
 .trainer-info p:not(.eyebrow) {
     color: var(--dark-brown);
     font-size: 13px;
 }
+
 .trainer-info .eyebrow {
     color: var(--brown);
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles fitness class cards and their images. */
 .class-card {
     background-color: var(--beige);
     color: var(--dark-brown);
     border: 1px solid var(--cream);
     overflow: hidden;
 }
+
 .class-image {
     height: 300px;
     overflow: hidden;
 }
+
 .class-image img {
     height: 100%;
     transition: 0.4s;
 }
+
+/* Add by Riyam: Adds a zoom effect to class images. */
 .class-card:hover img {
     transform: scale(1.04);
 }
+
+/* Add by Riyam: Styles class descriptions and details. */
 .class-info {
     padding: 27px;
 }
+
 .class-info p:not(.eyebrow) {
     color: var(--dark-brown);
     font-size: 14px;
 }
+
 .class-info .eyebrow {
     color: var(--brown);
 }
+
+/* Add by Riyam: Arranges class schedule and duration details. */
 .class-details {
     display: flex;
     flex-wrap: wrap;
@@ -356,34 +455,44 @@ h3 {
     color: var(--brown);
     font-size: 12px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Creates a two-column layout for image and text sections. */
 .split-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 55px;
     align-items: center;
 }
+
+/* Add by Riyam: Controls the size and display of split section images. */
 .split-image {
     height: 400px;
     overflow: hidden;
 }
+
 .split-image img {
     height: 100%;
 }
+
 .split-content h2 {
     margin: 15px 0;
 }
+
 .split-content p:not(.eyebrow) {
     color: var(--cream);
     margin-bottom: 25px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the account section background and layout. */
 .account-section {
     background-color: var(--dark-brown);
 }
+
 .account-grid {
     align-items: start;
 }
+
+/* Add by Riyam: Arranges and styles login and registration forms. */
 .form-card {
     display: flex;
     flex-direction: column;
@@ -392,19 +501,24 @@ h3 {
     max-width: 500px;
     margin: 0 auto;
 }
+
 .form-card h3 {
     margin: 0;
     color: var(--dark-brown);
 }
+
 .form-description {
     font-size: 13px;
     margin-bottom: 10px;
 }
+
 .form-card label {
     color: var(--dark-brown);
     font-size: 13px;
     margin-top: 8px;
 }
+
+/* Add by Riyam: Styles form input fields and their focus effects. */
 .form-card input {
     width: 100%;
     padding: 14px;
@@ -414,26 +528,33 @@ h3 {
     outline: none;
     font-size: 13px;
 }
+
 .form-card input:focus {
     border: 2px solid var(--dark-brown);
 }
+
 .form-card input::placeholder {
     color: var(--brown);
 }
+
 .form-card button {
     width: 100%;
     margin-top: 15px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the website footer and its content. */
 .footer {
     padding: 45px 8%;
     background-color: var(--brown);
     border-top: 1px solid var(--beige);
     text-align: center;
 }
+
 .footer .logo {
     color: var(--cream);
 }
+
+/* Add by Riyam: Arranges social media links in the footer. */
 .social-links {
     display: flex;
     justify-content: center;
@@ -441,231 +562,286 @@ h3 {
     gap: 25px;
     margin: 20px 0;
 }
+
 .social-links a {
     color: var(--cream);
     font-size: 12px;
     transition: 0.3s;
 }
+
 .social-links a:hover {
     color: var(--beige);
 }
+
 .footer small {
     color: var(--cream);
     font-size: 11px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Adjusts the website layout for tablet screens. */
 @media (max-width: 900px) {
     .main-nav {
         flex-direction: column;
         padding: 20px;
     }
+
     .nav-links {
         justify-content: center;
         flex-wrap: wrap;
         gap: 15px;
     }
+
     .card-grid.three {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .split-section {
         gap: 30px;
     }
 }
+
+/* Add by Riyam: Adjusts the website layout for mobile screens. */
 @media (max-width: 600px) {
     .section {
-     padding: 55px 6%;
+        padding: 55px 6%;
     }
+
     .main-nav {
         gap: 15px;
     }
+
     .nav-links {
         gap: 12px;
     }
+
     .nav-links a {
         font-size: 11px;
     }
+
     .nav-links .nav-account {
         padding: 7px 10px;
     }
+
     .hero {
         min-height: 520px;
         padding: 55px 7%;
     }
+
     .page-header {
         min-height: 280px;
         padding: 50px 7%;
     }
+
     .card-grid.three,
     .card-grid.two {
         grid-template-columns: 1fr;
     }
+
     .split-section {
         grid-template-columns: 1fr;
     }
+
     .split-image {
         height: 280px;
     }
+
     .trainer-image {
         height: 350px;
     }
+
     .class-image {
         height: 250px;
     }
+
     .section-heading {
         align-items: flex-start;
     }
+
     .hero-actions {
         flex-direction: column;
         align-items: flex-start;
     }
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the account choice section and its two options. */
 .account-choice {
-min-height: 85vh;
-background: #171717;
-color: #FFFFFF;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-padding: 60px 8%;
+    min-height: 85vh;
+    background: #171717;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 8%;
 }
+
 .account-choice h1 {
-font-size: 42px;
-line-height: 1.2;
-margin: 15px 0;
+    font-size: 42px;
+    line-height: 1.2;
+    margin: 15px 0;
 }
+
+/* Add by Riyam: Creates a grid for the account choice cards. */
 .choice-container {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 25px;
-width: 100%;
-max-width: 850px;
-margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 850px;
+    margin-top: 35px;
 }
+
+/* Add by Riyam: Styles account choice cards and their hover effects. */
 .choice-card {
-text-align: left;
-text-decoration: none;
-color: #FFFFFF;
-border: 1px solid #51463B;
-padding: 35px;
-border-radius: 8px;
-transition: 0.3s;
-background: #211D19;
+    text-align: left;
+    text-decoration: none;
+    color: #FFFFFF;
+    border: 1px solid #51463B;
+    padding: 35px;
+    border-radius: 8px;
+    transition: 0.3s;
+    background: #211D19;
 }
+
 .choice-card:hover {
-border-color: #A58B70;
-transform: translateY(-5px);
-background: #302820;
+    border-color: #A58B70;
+    transform: translateY(-5px);
+    background: #302820;
 }
+
 .choice-card span,
 .eyebrow {
-color: #A58B70;
-letter-spacing: 2px;
-font-size: 12px;
+    color: #A58B70;
+    letter-spacing: 2px;
+    font-size: 12px;
 }
+
 .choice-card h2 {
-margin: 25px 0 10px;
+    margin: 25px 0 10px;
 }
+
 .choice-card p {
-color: #C8BFB5;
-line-height: 1.6;
+    color: #C8BFB5;
+    line-height: 1.6;
 }
+
 .choice-card strong {
-display: block;
-color: #E8DFD2;
-margin-top: 25px;
+    display: block;
+    color: #E8DFD2;
+    margin-top: 25px;
 }
-/* ========================================= */
+
+/* Add by Riyam: Styles the account form section and its form box. */
 .form-section {
-min-height: 85vh;
-background: #171717;
-color: #FFFFFF;
-display: flex;
-justify-content: center;
-align-items: center;
-padding: 50px 20px;
-position: relative;
+    min-height: 85vh;
+    background: #171717;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    position: relative;
 }
+
+/* Add by Riyam: Defines the size and appearance of the account form box. */
 .form-box {
-width: 100%;
-max-width: 430px;
-background: #211D19;
-padding: 35px;
-border: 1px solid #51463B;
-border-radius: 10px;
+    width: 100%;
+    max-width: 430px;
+    background: #211D19;
+    padding: 35px;
+    border: 1px solid #51463B;
+    border-radius: 10px;
 }
+
 .form-box h1 {
-font-size: 32px;
-margin: 15px 0;
-color: #E8DFD2;
+    font-size: 32px;
+    margin: 15px 0;
+    color: #E8DFD2;
 }
+
 .form-box > p {
-color: #C8BFB5;
+    color: #C8BFB5;
 }
+
+/* Add by Riyam: Arranges the form fields vertically. */
 .form-box form {
-display: flex;
-flex-direction: column;
-gap: 12px;
-margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
 }
+
 .form-box label {
-font-size: 14px;
-color: #E8DFD2;
+    font-size: 14px;
+    color: #E8DFD2;
 }
+
+/* Add by Riyam: Styles the account form inputs and focus effect. */
 .form-box input {
-padding: 14px;
-background: #171717;
-border: 1px solid #51463B;
-color: #FFFFFF;
-border-radius: 5px;
+    padding: 14px;
+    background: #171717;
+    border: 1px solid #51463B;
+    color: #FFFFFF;
+    border-radius: 5px;
 }
+
 .form-box input:focus {
-outline: none;
-border-color: #A58B70;
+    outline: none;
+    border-color: #A58B70;
 }
+
+/* Add by Riyam: Styles the account form button and hover effect. */
 .form-box button {
-padding: 15px;
-background: #E8DFD2;
-color: #171717;
-border: none;
-font-weight: bold;
-cursor: pointer;
-margin-top: 10px;
-border-radius: 5px;
-transition: 0.3s;
+    padding: 15px;
+    background: #E8DFD2;
+    color: #171717;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+    transition: 0.3s;
 }
+
 .form-box button:hover {
-background: #A58B70;
-color: #FFFFFF;
+    background: #A58B70;
+    color: #FFFFFF;
 }
+
+/* Add by Riyam: Styles account links and the back navigation link. */
 .form-box a,
 .back-link {
-color: #A58B70;
+    color: #A58B70;
 }
+
 .back-link {
-position: absolute;
-top: 30px;
-left: 8%;
-text-decoration: none;
+    position: absolute;
+    top: 30px;
+    left: 8%;
+    text-decoration: none;
 }
-/* ========================================= */
+
+/* Add by Riyam: Makes account forms responsive on mobile screens. */
 @media (max-width: 600px) {
-.choice-container {
-    grid-template-columns: 1fr;
+    .choice-container {
+        grid-template-columns: 1fr;
+    }
+
+    .account-choice h1 {
+        font-size: 30px;
+    }
+
+    .choice-card {
+        padding: 25px;
+    }
+
+    .form-box {
+        padding: 25px;
+    }
 }
-.account-choice h1 {
-    font-size: 30px;
-}
-.choice-card {
-    padding: 25px;
-}
-.form-box {
-    padding: 25px;
-}
-}
-/* ========================================= */
+
+/* Add by Riyam: Styles the booking section and centers the booking form. */
 .booking-section {
     min-height: 85vh;
     background: #171717;
@@ -675,6 +851,8 @@ text-decoration: none;
     align-items: center;
     padding: 50px 20px;
 }
+
+/* Add by Riyam: Defines the size and appearance of the booking form box. */
 .booking-box {
     width: 100%;
     max-width: 500px;
@@ -689,30 +867,40 @@ text-decoration: none;
     font-size: 30px;
     margin: 15px 0;
 }
+
 .booking-box > p {
     color: #C8BFB5;
 }
+
+/* Add by Riyam: Highlights the selected booking information. */
 .booking-details {
     background: #302820;
     padding: 15px;
     margin: 25px 0;
     border-radius: 6px;
 }
+
 .booking-details p {
     color: #C8BFB5;
 }
+
 .booking-details strong {
     color: #E8DFD2;
 }
+
+/* Add by Riyam: Arranges booking form fields vertically. */
 .booking-box form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
+
 .booking-box label {
     color: #E8DFD2;
     font-size: 14px;
 }
+
+/* Add by Riyam: Styles booking inputs and selection fields. */
 .booking-box input,
 .booking-box select {
     padding: 14px;
@@ -721,6 +909,8 @@ text-decoration: none;
     color: white;
     border-radius: 5px;
 }
+
+/* Add by Riyam: Styles the booking button and its hover effect. */
 .booking-box button {
     padding: 15px;
     background: #E8DFD2;
@@ -731,10 +921,13 @@ text-decoration: none;
     margin-top: 15px;
     border-radius: 5px;
 }
+
 .booking-box button:hover {
     background: #A58B70;
     color: white;
 }
+
+/* Add by Riyam: Styles the back link inside the booking box. */
 .booking-box .back-link {
     display: inline-block;
     position: static;
