@@ -62,7 +62,7 @@ if (isset($_GET['logout'])) {
 
 <!-- Added by Maysm: Show warning message if user was redirected from booking.php -->
 <?php if (isset($_GET['auth_required']) && !isset($_SESSION['user_email'])) { ?>
-    <p style="color: #ffd43b; font-weight: bold; margin-bottom: 15px;">
+    <p style="color: #96734F; font-weight: bold; margin-bottom: 15px;">
         Please login or create an account first to complete your booking!
     </p>
 <?php } ?>
