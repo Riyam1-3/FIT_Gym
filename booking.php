@@ -1,6 +1,8 @@
 <?php
 // Added by Maysm: Start PHP session before any HTML tag
 session_start();
+// Added by Nood: Connect to MySQL database
+include "db_connect.php";
 
 // Added by Maysm: Require login or signup before accessing booking page (for trainers, classes, and memberships)
 if (!isset($_SESSION['user_email'])) {
@@ -47,6 +49,26 @@ if (isset($_POST['booking_submit'])) {
                      VALUES ('$full_name', '$email', '$booking_type', '$booking_name', '$booking_date', '$booking_time')";
            mysqli_query($con, $query) or die(mysqli_connect_error());
            ------------------------------------------------------------------- */
+        // Added by Nood: Insert booking into bookings table
+$user_id = $_SESSION['user_id'];
+
+$query = "INSERT INTO bookings
+          (user_id, booking_type, booking_name, booking_date, booking_time)
+          VALUES (?, ?, ?, ?, ?)";
+
+$stmt = mysqli_prepare($con, $query);
+
+mysqli_stmt_bind_param(
+    $stmt,
+    "issss",
+    $user_id,
+    $booking_type,
+    $booking_name,
+    $booking_date,
+    $booking_time
+);
+
+mysqli_stmt_execute($stmt);
 
         // Added by Student 2: Display confirmation message with link to view in account
         $success_message = "Booking confirmed for " . htmlspecialchars($full_name) . 
