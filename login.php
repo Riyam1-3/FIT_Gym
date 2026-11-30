@@ -1,7 +1,8 @@
 <?php
 // Added by Maysm: Start PHP session before any HTML tag
 session_start();
-
+// Added by Nood: Connect to MySQL database
+include "db_connect.php";
 $error_message = "";
 
 // Added by Maysm: Server-side validation when Login form is submitted via POST
@@ -29,12 +30,46 @@ if (isset($_POST['login_submit'])) {
            }
            ------------------------------------------------------------------- */
 
-        // Added by Maysm: Temporary session login until Student 3 connects MySQL
-        if (!isset($_SESSION['user_name'])) {
-            $_SESSION['user_name'] = "FIT Member";
-        }
-        $_SESSION['user_email'] = $email;
+       // Added by Nood: Check email and password from users table
+$query = "SELECT * FROM users WHERE email = ?";
 
+$stmt = mysqli_prepare($con, $query);
+
+mysqli_stmt_bind_param($stmt, "s", $email);
+
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+
+$row = mysqli_fetch_assoc($result);
+
+if ($row && password_verify($password, $row['password'])) {
+
+// Added by Nood: Save member data in session
+$_SESSION['user_id'] = $row['user_id'];
+$_SESSION['user_name'] = $row['full_name'];
+$_SESSION['user_email'] = $row['email'];
+
+// Added by Maysm: Return user to requested page
+if (isset($_SESSION['redirect_after_login'])) {
+
+    $target = $_SESSION['redirect_after_login'];
+    unset($_SESSION['redirect_after_login']);
+
+    header("Location: " . $target);
+
+} else {
+
+    header("Location: account.php");
+
+}
+
+exit();
+} else {
+
+// Added by Nood: Display error for incorrect login
+$error_message = "Invalid email or password!";
+}
         // Added by Maysm: Return user to booking/subscription page if redirected from there, otherwise go to account.php
         if (isset($_SESSION['redirect_after_login'])) {
             $target = $_SESSION['redirect_after_login'];
