@@ -1,6 +1,8 @@
 <?php
 // Added by Maysm: Start session to store user information after registration
 session_start();
+// Added by Nood: Connect to MySQL database
+include "db_connect.php";
 
 $error_message = "";
 
@@ -19,27 +21,42 @@ if (isset($_POST['signup_submit'])) {
         $error_message = "Passwords do not match!";
     } 
     else {
-        // Added by Maysm: Save user data in $_SESSION
-        $_SESSION['user_name'] = $full_name;
-        $_SESSION['user_email'] = $email;
+        // Check if email already exists in database
+        $check_query = "SELECT user_id FROM users WHERE email = ?";
+        $check_stmt = mysqli_prepare($con, $check_query);
+        mysqli_stmt_bind_param($check_stmt, "s", $email);
+        mysqli_stmt_execute($check_stmt);
+        $check_result = mysqli_stmt_get_result($check_stmt);
 
-        /* -------------------------------------------------------------------
-           Note for نوض (Database - MySQL):
-           Insert $full_name, $email, $password into 'users' table here.
-           ------------------------------------------------------------------- */
-
-        // Added by Maysm: Return user to booking/subscription page if redirected from there, otherwise go to account.php
-        if (isset($_SESSION['redirect_after_login'])) {
-            $target = $_SESSION['redirect_after_login'];
-            unset($_SESSION['redirect_after_login']);
-            header("Location: " . $target);
+        if (mysqli_fetch_assoc($check_result)) {
+            $error_message = "This email is already registered! Please login.";
         } else {
-            header("Location: account.php");
+            // Hash password and insert new user into MySQL users table
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $insert_query = "INSERT INTO users (full_name, email, password) VALUES (?, ?, ?)";
+            $stmt = mysqli_prepare($con, $insert_query);
+            mysqli_stmt_bind_param($stmt, "sss", $full_name, $email, $hashed_password);
+            mysqli_stmt_execute($stmt);
+
+            // Added by Maysm & Nood: Save user data and user_id in $_SESSION
+            $_SESSION['user_id'] = mysqli_insert_id($con);
+            $_SESSION['user_name'] = $full_name;
+            $_SESSION['user_email'] = $email;
+
+            // Added by Maysm: Return user to booking/subscription page if redirected from there, otherwise go to account.php
+            if (isset($_SESSION['redirect_after_login'])) {
+                $target = $_SESSION['redirect_after_login'];
+                unset($_SESSION['redirect_after_login']);
+                header("Location: " . $target);
+            } else {
+                header("Location: account.php");
+            }
+            exit();
         }
-        exit();
     }
 }
 ?>
+
 <!-- Added by Maysm: Updated navigation link from account.html to account.php -->
 <a href="account.php" class="back-link">← BACK</a>
  <link rel="stylesheet" href="style.css">

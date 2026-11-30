@@ -15,22 +15,7 @@ if (isset($_POST['login_submit'])) {
         $error_message = "Please enter both email and password!";
     } 
     else {
-        /* -------------------------------------------------------------------
-           TODO for نوض (Database - MySQL):
-           Check user credentials from 'users' table using SELECT query:
-           $query = "SELECT * FROM users WHERE email='$email' AND password='$password'";
-           $result = mysqli_query($con, $query) or die(mysqli_connect_error());
-           if ($row = mysqli_fetch_array($result)) {
-               $_SESSION['user_name'] = $row['full_name'];
-               $_SESSION['user_email'] = $row['email'];
-               header("Location: account.php");
-               exit();
-           } else {
-               $error_message = "Invalid email or password!";
-           }
-           ------------------------------------------------------------------- */
 
-       // Added by Nood: Check email and password from users table
 $query = "SELECT * FROM users WHERE email = ?";
 
 $stmt = mysqli_prepare($con, $query);
@@ -45,40 +30,25 @@ $row = mysqli_fetch_assoc($result);
 
 if ($row && password_verify($password, $row['password'])) {
 
-// Added by Nood: Save member data in session
-$_SESSION['user_id'] = $row['user_id'];
-$_SESSION['user_name'] = $row['full_name'];
-$_SESSION['user_email'] = $row['email'];
+            // Added by Nood: Save member data in session
+            $_SESSION['user_id'] = $row['user_id'];
+            $_SESSION['user_name'] = $row['full_name'];
+            $_SESSION['user_email'] = $row['email'];
 
-// Added by Maysm: Return user to requested page
-if (isset($_SESSION['redirect_after_login'])) {
+            // Added by Maysm: Return user to requested page
+            if (isset($_SESSION['redirect_after_login'])) {
+                $target = $_SESSION['redirect_after_login'];
+                unset($_SESSION['redirect_after_login']);
+                header("Location: " . $target);
+            } else {
+                header("Location: account.php");
+            }
+            exit();
 
-    $target = $_SESSION['redirect_after_login'];
-    unset($_SESSION['redirect_after_login']);
-
-    header("Location: " . $target);
-
-} else {
-
-    header("Location: account.php");
-
-}
-
-exit();
-} else {
-
-// Added by Nood: Display error for incorrect login
-$error_message = "Invalid email or password!";
-}
-        // Added by Maysm: Return user to booking/subscription page if redirected from there, otherwise go to account.php
-        if (isset($_SESSION['redirect_after_login'])) {
-            $target = $_SESSION['redirect_after_login'];
-            unset($_SESSION['redirect_after_login']);
-            header("Location: " . $target);
         } else {
-            header("Location: account.php");
+            // Added by Nood: Display error for incorrect login
+            $error_message = "Invalid email or password!";
         }
-        exit();
 
     }
 }
