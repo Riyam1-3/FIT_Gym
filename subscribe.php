@@ -1,6 +1,8 @@
 <?php
 // Added by Maysm: Start PHP session before any HTML tag
 session_start();
+// Added by Nood: Connect to MySQL database
+include "db_connect.php";
 
 // Added by Maysm: Require login or signup before subscribing to a membership
 if (!isset($_SESSION['user_email'])) {
@@ -54,6 +56,44 @@ if (isset($_POST['subscribe_submit'])) {
                      VALUES ('$full_name', '$email', '$phone', '$plan_name', '$start_date', '$payment_method')";
            mysqli_query($con, $query) or die(mysqli_connect_error());
            ------------------------------------------------------------------- */
+        // Added by Nood: Get plan ID from plans table
+$user_id = $_SESSION['user_id'];
+
+$plan_query = "SELECT plan_id FROM plans WHERE plan_name = ?";
+
+$stmt = mysqli_prepare($con, $plan_query);
+
+mysqli_stmt_bind_param($stmt, "s", $plan_name);
+
+mysqli_stmt_execute($stmt);
+
+$plan_result = mysqli_stmt_get_result($stmt);
+
+$plan = mysqli_fetch_assoc($plan_result);
+
+if ($plan) {
+
+$plan_id = $plan['plan_id'];
+
+// Added by Nood: Insert membership into memberships table
+$query = "INSERT INTO memberships
+          (user_id, plan_id, phone, start_date, payment_method)
+          VALUES (?, ?, ?, ?, ?)";
+
+$stmt2 = mysqli_prepare($con, $query);
+
+mysqli_stmt_bind_param(
+    $stmt2,
+    "iisss",
+    $user_id,
+    $plan_id,
+    $phone,
+    $start_date,
+    $payment_method
+);
+
+mysqli_stmt_execute($stmt2);
+}
 
         // Added by Maysm: Display confirmation message
         $success_message = "Welcome! Your " . htmlspecialchars($plan_name) . " Membership (" . $plan_details . 
