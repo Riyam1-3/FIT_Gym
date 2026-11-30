@@ -1,6 +1,8 @@
 <?php
 // Added by Maysm: Start PHP session before <html> tag
 session_start();
+// Added by Nood: Connect to MySQL database
+include "db_connect.php";
 
 // Added by Maysm: Destroy session when user clicks Logout (?logout=true)
 if (isset($_GET['logout'])) {
@@ -89,25 +91,99 @@ if (isset($_GET['logout'])) {
     <div class="choice-card" style="margin-top: 25px; max-width: 850px;">
         <span>MY BOOKINGS & MEMBERSHIPS</span>
         <h2>YOUR SCHEDULE</h2>
+
         <?php
-        /* -------------------------------------------------------------------
-           TODO for نوض (Database - MySQL):
-           Fetch user bookings from database instead of $_SESSION:
-           $user_email = $_SESSION['user_email'];
-           $result = mysqli_query($con, "SELECT * FROM bookings WHERE email='$user_email'");
-           while ($row = mysqli_fetch_array($result)) { ... }
-           ------------------------------------------------------------------- */
-        if (isset($_SESSION['bookings']) && count($_SESSION['bookings']) > 0) {
-            foreach ($_SESSION['bookings'] as $item) {
-                echo "<p style='margin-top:10px; border-bottom:1px solid #51463B; padding-bottom:8px;'>" .
-                     "<strong>" . htmlspecialchars(ucfirst($item['type'])) . ":</strong> " . htmlspecialchars($item['name']) .
-                     " | <strong>Date:</strong> " . htmlspecialchars($item['date']) .
-                     " | <strong>Time:</strong> " . htmlspecialchars($item['time']) . "</p>";
-            }
-        } else {
-            echo "<p>You have no bookings yet. Explore our Trainers, Classes, or Memberships!</p>";
-        }
-        ?>
+
+// Added by Nawd: Read member bookings from database
+$user_id = $_SESSION['user_id'];
+
+$query = "SELECT * FROM bookings
+          WHERE user_id = ?
+          ORDER BY booking_date";
+
+$stmt = mysqli_prepare($con, $query);
+
+mysqli_stmt_bind_param($stmt, "i", $user_id);
+
+mysqli_stmt_execute($stmt);
+
+$result = mysqli_stmt_get_result($stmt);
+
+if (mysqli_num_rows($result) > 0) {
+
+    while ($row = mysqli_fetch_assoc($result)) {
+
+        echo "<p style='margin-top:10px; border-bottom:1px solid #51463B; padding-bottom:8px;'>";
+
+        echo "<strong>" .
+             htmlspecialchars(ucfirst($row['booking_type'])) .
+             ":</strong> ";
+
+        echo htmlspecialchars($row['booking_name']);
+
+        echo " | <strong>Date:</strong> " .
+             htmlspecialchars($row['booking_date']);
+
+        echo " | <strong>Time:</strong> " .
+             htmlspecialchars($row['booking_time']);
+
+        echo " | <a href='edit_booking.php?id=" .
+             $row['booking_id'] .
+             "' style='color:#E8DFD2;'>Edit</a>";
+
+        echo " | <a href='delete_booking.php?id=" .
+             $row['booking_id'] .
+             "' style='color:#ff6b6b;' onclick=\"return confirm('Cancel this booking?');\">Cancel</a>";
+
+        echo "</p>";
+    }
+
+} else {
+
+    echo "<p>You have no bookings yet. Explore our Trainers or Classes!</p>";
+
+}
+
+
+// Added by Nood: Read member memberships from database
+$query2 = "SELECT memberships.*, plans.plan_name, plans.price, plans.duration
+           FROM memberships
+           JOIN plans ON memberships.plan_id = plans.plan_id
+           WHERE memberships.user_id = ?";
+
+$stmt2 = mysqli_prepare($con, $query2);
+
+mysqli_stmt_bind_param($stmt2, "i", $user_id);
+
+mysqli_stmt_execute($stmt2);
+
+$result2 = mysqli_stmt_get_result($stmt2);
+
+while ($row = mysqli_fetch_assoc($result2)) {
+
+    echo "<p style='margin-top:10px; border-bottom:1px solid #51463B; padding-bottom:8px;'>";
+
+    echo "<strong>Membership:</strong> " .
+         htmlspecialchars($row['plan_name']);
+
+    echo " (" . $row['price'] . " SAR / " .
+         htmlspecialchars($row['duration']) . ")";
+
+    echo " | <strong>Start:</strong> " .
+         htmlspecialchars($row['start_date']);
+
+    echo " | <strong>Payment:</strong> " .
+         htmlspecialchars($row['payment_method']);
+
+    echo " | <a href='cancel_membership.php?id=" .
+         $row['membership_id'] .
+         "' style='color:#ff6b6b;' onclick=\"return confirm('Cancel this membership?');\">Cancel</a>";
+
+    echo "</p>";
+}
+
+?>
+        
     </div>
 <?php } else { ?>
     <p>Choose how you want to continue:</p><br>
