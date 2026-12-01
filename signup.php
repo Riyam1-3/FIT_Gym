@@ -8,13 +8,13 @@ $error_message = "";
 
 // Added by Maysm: Server-side validation when form is submitted via POST
 if (isset($_POST['signup_submit'])) {
-    $full_name = $_POST['full_name'];
-    $email = $_POST['email'];
+    $full_name = trim($_POST['full_name']);
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
     // Check if inputs are empty using PHP empty()
-    if (empty($full_name) || empty($email) || empty($password) || empty($confirm_password)) {
+    if (empty($full_name)  empty($email)  empty($password) || empty($confirm_password)) {
         $error_message = "All fields are required!";
     } 
     elseif ($password != $confirm_password) {
