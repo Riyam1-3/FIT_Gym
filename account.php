@@ -11,32 +11,6 @@ if (isset($_GET['logout'])) {
     header("Location: account.php");
     exit();
 }
-
-// Added by Maysm & Nood: Cancel membership directly in account.php
-if (isset($_SESSION['user_id']) && isset($_GET['cancel_membership'])) {
-    $membership_id = intval($_GET['cancel_membership']);
-    $user_id = $_SESSION['user_id'];
-
-    $stmt = mysqli_prepare($con, "DELETE FROM memberships WHERE membership_id = ? AND user_id = ?");
-    mysqli_stmt_bind_param($stmt, "ii", $membership_id, $user_id);
-    mysqli_stmt_execute($stmt);
-
-    header("Location: account.php");
-    exit();
-}
-
-// Added by Maysm & Nood: Delete booking directly in account.php
-if (isset($_SESSION['user_id']) && isset($_GET['delete_booking'])) {
-    $booking_id = intval($_GET['delete_booking']);
-    $user_id = $_SESSION['user_id'];
-
-    $stmt = mysqli_prepare($con, "DELETE FROM bookings WHERE booking_id = ? AND user_id = ?");
-    mysqli_stmt_bind_param($stmt, "ii", $booking_id, $user_id);
-    mysqli_stmt_execute($stmt);
-
-    header("Location: account.php");
-    exit();
-}
 ?>
 
 <!DOCTYPE html>
@@ -158,7 +132,7 @@ if (mysqli_num_rows($result) > 0) {
              $row['booking_id'] .
              "' style='color:#E8DFD2;'>Edit</a>";
 
-        echo " | <a href='account.php?delete_booking=" .
+        echo " | <a href='delete_booking.php?id=" .
              $row['booking_id'] .
              "' style='color:#ff6b6b;' onclick=\"return confirm('Cancel this booking?');\">Cancel</a>";
 
@@ -202,7 +176,7 @@ while ($row = mysqli_fetch_assoc($result2)) {
     echo " | <strong>Payment:</strong> " .
          htmlspecialchars($row['payment_method']);
 
-    echo " | <a href='account.php?cancel_membership=".
+    echo " | <a href='cancel_membership.php?id=" .
          $row['membership_id'] .
          "' style='color:#ff6b6b;' onclick=\"return confirm('Cancel this membership?');\">Cancel</a>";
 
