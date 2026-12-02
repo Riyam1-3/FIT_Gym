@@ -42,14 +42,7 @@ if (isset($_POST['booking_submit'])) {
             'time' => $booking_time
         );
 
-        /* -------------------------------------------------------------------
-           TODO for نوض (Database - MySQL):
-           Insert booking record into 'bookings' table:
-           $query = "INSERT INTO bookings (full_name, email, booking_type, booking_name, booking_date, booking_time) 
-                     VALUES ('$full_name', '$email', '$booking_type', '$booking_name', '$booking_date', '$booking_time')";
-           mysqli_query($con, $query) or die(mysqli_connect_error());
-           ------------------------------------------------------------------- */
-        // Added by Nood: Insert booking into bookings table
+
 $user_id = $_SESSION['user_id'];
 
 $query = "INSERT INTO bookings

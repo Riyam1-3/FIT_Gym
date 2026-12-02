@@ -49,13 +49,7 @@ if (isset($_POST['subscribe_submit'])) {
             'time' => "Payment: " . $payment_method
         );
 
-        /* -------------------------------------------------------------------
-           TODO for نوض (Database - MySQL):
-           Insert membership subscription into 'memberships' or 'bookings' table:
-           $query = "INSERT INTO memberships (full_name, email, phone, plan_name, start_date, payment_method) 
-                     VALUES ('$full_name', '$email', '$phone', '$plan_name', '$start_date', '$payment_method')";
-           mysqli_query($con, $query) or die(mysqli_connect_error());
-           ------------------------------------------------------------------- */
+
         // Added by Nood: Get plan ID from plans table
 $user_id = $_SESSION['user_id'];
 
